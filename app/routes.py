@@ -1,6 +1,5 @@
 from flask import Blueprint, request, jsonify
 from app.rules_engine import RulesEngine
-import json
 
 main = Blueprint('main', __name__)
 rules_engine = RulesEngine()
