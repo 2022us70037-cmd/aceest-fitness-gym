@@ -26,7 +26,6 @@ htmlcov/
 
 # Docker
 *.log
-Dockerfile
 docker-compose*.yml
 
 # OS
