@@ -1,6 +1,3 @@
-// ACEest Fitness & Gym - Jenkins BUILD pipeline
-// Configure Jenkins: New Item -> Pipeline -> Pipeline script from SCM -> Git -> repo URL
-// Trigger: GitHub hook or Poll SCM (e.g. H/5 * * * * for every 5 min)
 pipeline {
     agent any
 
@@ -39,9 +36,8 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t aceest-fitness-gym:${BUILD_NUMBER} .'
+                sh 'docker build -f dockerfile -t aceest-fitness-gym:${BUILD_NUMBER} .'
             }
         }
     }
-
 }
