@@ -23,17 +23,12 @@ def health():
 
 @main.route('/members/process', methods=['POST'])
 def process_member():
-    """Process a member through the rules engine"""
     try:
         member_data = request.get_json()
-        
-        # Validate required fields
         required_fields = ['member_id', 'age', 'membershipType']
         for field in required_fields:
             if field not in member_data:
                 return jsonify({"error": f"Missing required field: {field}"}), 400
-        
-        # Process through rules engine
         result = rules_engine.process_member(member_data)
         
         return jsonify(result), 200
@@ -43,9 +38,6 @@ def process_member():
 
 @main.route('/members/<member_id>/eligibility', methods=['GET'])
 def get_eligibility(member_id):
-    """Get eligibility for a specific member"""
-    # In a real app, you'd fetch member data from DB
-    # This is a mock example
     mock_member = {
         "member_id": member_id,
         "age": 28,
@@ -60,7 +52,6 @@ def get_eligibility(member_id):
 
 @main.route('/rules', methods=['GET'])
 def list_rules():
-    """List all active rules"""
     active_rules = [rule for rule in rules_engine.rules if rule["active"]]
     return jsonify({
         "total_rules": len(active_rules),

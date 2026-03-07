@@ -1,16 +1,10 @@
 from typing import Dict, Any, List
 
 class RulesEngine:
-    """
-    Rules engine inspired by the unsecuredRankRule SQL structure
-    Evaluates member eligibility for different fitness programs
-    """
-
     def __init__(self):
         self.rules = self._load_rules()
 
     def _load_rules(self) -> List[Dict]:
-        """Load rules similar to SQL structure"""
         return [
             {
                 "ruleId": 1001,
@@ -89,7 +83,6 @@ class RulesEngine:
         ]
 
     def evaluate_rule(self, rule: Dict, facts: Dict) -> bool:
-        """Evaluate a single rule against facts"""
         if "all" in rule["ruleSchema"]:
             conditions = rule["ruleSchema"]["all"]
 
@@ -107,7 +100,6 @@ class RulesEngine:
         return False
 
     def _evaluate_condition(self, fact_value: Any, expected_value: Any, operator: str) -> bool:
-        """Evaluate a single condition"""
         try:
             if operator == "greaterThanInclusive":
                 return fact_value >= expected_value
@@ -125,7 +117,6 @@ class RulesEngine:
             return False
 
     def process_member(self, member_data: Dict) -> Dict:
-        """Process member through rules engine"""
         results = []
 
         for rule in self.rules:
@@ -138,17 +129,13 @@ class RulesEngine:
 
         best_program = None
         if results:
-            # First, check if any HIGH_VALUE program exists (rule 1001 with leadBucket = "HIGH_VALUE")
             high_value_program = next(
-                (r for r in results if r["output"].get("leadBucket") == "HIGH_VALUE"), 
+                (r for r in results if r["output"].get("leadBucket") == "HIGH_VALUE"),
                 None
             )
-            
             if high_value_program:
-                # If HIGH_VALUE program exists, select it regardless of discount
                 best_program = high_value_program["output"]
             else:
-                # Otherwise, select the program with the highest discount
                 best_program = max(results, key=lambda x: x["output"]["discount"])["output"]
         
         return {

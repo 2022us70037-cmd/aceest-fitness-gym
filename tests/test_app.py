@@ -9,14 +9,12 @@ def client():
         yield client
 
 def test_health_endpoint(client):
-    """Test the health check endpoint"""
     response = client.get('/health')
     assert response.status_code == 200
     data = response.get_json()
     assert data['status'] == 'healthy'
 
 def test_index_endpoint(client):
-    """Test the root endpoint"""
     response = client.get('/')
     assert response.status_code == 200
     data = response.get_json()
@@ -24,14 +22,12 @@ def test_index_endpoint(client):
     assert 'endpoints' in data
 
 def test_process_member_missing_fields(client):
-    """Test member processing with missing fields"""
     response = client.post('/members/process', json={})
     assert response.status_code == 400
     data = response.get_json()
     assert 'error' in data
 
 def test_process_member_valid(client):
-    """Test member processing with valid data"""
     member_data = {
         "member_id": "MEM001",
         "age": 28,
